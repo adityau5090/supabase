@@ -1,12 +1,19 @@
 import { Button } from "@/components/ui/button";
+import { createClient } from "@/lib/supabase/server";
 import Image from "next/image";
 
-export default function Home() {
+const Home = async () => {
+
+  const supabase = await createClient();
+  const {data:{user}} = await supabase.auth.getUser();
   return (
-    <div className="h-screen flex items-center justify-center">
-      <Button
-        variant=""
-      >Click me</Button>
+    <div className="h-screen flex flex-col items-center justify-center">
+      <form action="/auth/logout" method="post">
+        <Button>Logout</Button>
+      </form>
+      {JSON.stringify(user, null, 2)}
     </div>
   );
 }
+
+export default Home;
